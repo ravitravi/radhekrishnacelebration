@@ -380,9 +380,9 @@
         </div>
       </div>
       <nav class="tabbar" id="tabbar">
-        <a href="/radhekrishnacelebrations/" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>Shop</a>
-        <a href="/radhekrishnacelebrations/#/account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>My Account</a>
-        <a href="/radhekrishnacelebrations/#/wishlist" data-tab="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg>Wishlist</a>
+        <a href="/" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>Shop</a>
+        <a href="/#/account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>My Account</a>
+        <a href="/#/wishlist" data-tab="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg>Wishlist</a>
       </nav>
       <div class="scrim" id="scrim" data-drawer="close" hidden></div>
       <aside class="drawer" id="drawer" hidden>
@@ -401,9 +401,8 @@
     const FLOW = ["New", "Packed", "Out for delivery", "Delivered"];
     const STATUSES = ["New", "Packed", "Out for delivery", "Delivered", "Stuck", "Cancelled"];
     const statusLabel = (status) => status === "Stuck" ? "Got stuck" : status;
-    const SLUG = "radhekrishnacelebrations";
-    const STORE = "/" + SLUG + "/";
-    const shopLink = (hash) => STORE + (hash ? "#" + hash : "");
+    const STORE = "/";
+    const shopLink = (hash) => (hash ? "/#" + hash : "/");
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const rupee = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
@@ -2066,19 +2065,13 @@
       const hash = (location.hash || "#/").replace(/^#/, "").split("?")[0] || "/";
       const hold = keepScroll;
       keepScroll = false;
-      if (path === "/") {
-        if (hash === "/admin" || hash.startsWith("/admin/")) {
-          if (hash === "/admin/new") createAccount();
-          else if (sessionStorage.getItem("rk-super") === "1") accounts();
-          else adminSign();
-        } else platformHome();
-      } else if (path === "/" + SLUG) {
-        if (hash === "/admin" || hash.startsWith("/admin/")) renderAdmin(hash);
-        else renderStore(hash);
-      } else {
-        go(STORE);
+      if (path !== "/") {
+        history.replaceState({}, "", "/" + location.hash);
+        draw();
         return;
       }
+      if (hash === "/admin" || hash.startsWith("/admin/")) renderAdmin(hash);
+      else renderStore(hash);
       window.scrollTo(0, hold ? window.scrollY : 0);
     }
 
@@ -2590,7 +2583,7 @@
     };
     window.onpopstate = draw;
     window.onhashchange = draw;
-    if (location.pathname === "/" + SLUG) history.replaceState({}, "", STORE + location.hash);
+    if (location.pathname.replace(/\/$/, "") !== "") history.replaceState({}, "", "/" + location.hash);
     draw();
   </script>
 </body>
