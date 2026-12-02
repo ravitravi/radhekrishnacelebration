@@ -1,0 +1,6 @@
+.vercel/
+node_modules/
+.env
+.env.*
+preview/_*.js
+preview/_*.png
