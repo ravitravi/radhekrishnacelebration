@@ -51,12 +51,23 @@
     .btn.green { background: var(--whatsapp); }
     .btn.ivory { background: var(--ivory); color: var(--ink); }
     .btn.full { width: 100%; }
-    .top { display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 0; background: var(--maroon); color: #fff6ea; }
-    .top a { color: #fff6ea; }
-    .top .brand-sub { color: #e7d3a4; }
-    .top .cart-pill { color: var(--ink); }
-    .top .grow { display: flex; align-items: center; gap: 8px; }
-    .logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: white; flex: none; display: block; }
+    .top { display: block; padding: calc(10px + env(safe-area-inset-top)) 16px 12px; background: var(--maroon); color: #fff; }
+    .nav-top { display: flex; align-items: center; gap: 10px; }
+    .top a { color: #fff; }
+    .top .brand-sub { color: #e8d3a2; font-size: 12px; }
+    .top .grow { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-copy { min-width: 0; display: flex; flex-direction: column; }
+    .logo { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); background: transparent; flex: none; object-fit: cover; font-family: Fraunces, serif; font-weight: 620; }
+    .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; }
+    .top .cart-pill { position: relative; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 0; background: none; color: var(--gold); display: grid; place-items: center; }
+    .top .cart-pill svg { width: 24px; height: 24px; display: block; }
+    .cart-badge { position: absolute; top: 2px; right: 0; background: var(--gold); color: var(--ink); border-radius: 99px; font-size: 11px; line-height: 1.3; padding: 1px 6px; font-weight: 700; }
+    .top .search { width: 100%; height: 44px; margin: 10px 0 0; padding: 0 16px; border: 0; border-radius: 12px; background: #fff; }
+    .cat-chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; background: var(--ivory); scrollbar-width: none; }
+    .cat-chips::-webkit-scrollbar { display: none; }
+    .cat-chips button { white-space: nowrap; min-height: 36px; padding: 0 14px; border: 1px solid var(--gold); border-radius: 99px; background: #fff; font-weight: 600; }
+    .cat-chips button.on { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .phone.on-checkout .top .search, .phone.on-checkout .cat-chips { display: none; }
     .brand-lock { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-sub, .muted { color: var(--muted); font-size: 13px; }
     .grow { flex: 1; }
@@ -150,8 +161,8 @@
     .wa-float svg { width: 30px; height: 30px; display: block; }
     .phone.on-account .wa-float { bottom: 78px; }
     .phone:has(.buy-row) .wa-float { bottom: calc(132px + env(safe-area-inset-bottom)); }
-    .menu-btn { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--gold); display: grid; place-items: center; }
-    .menu-btn span, .menu-btn span:before, .menu-btn span:after { display: block; width: 16px; height: 2px; background: var(--ink); content: ""; }
+    .menu-btn { width: 44px; height: 44px; border: 0; border-radius: 0; background: none; display: grid; place-items: center; color: var(--gold); }
+    .menu-btn span, .menu-btn span:before, .menu-btn span:after { display: block; width: 16px; height: 2px; background: var(--gold); content: ""; }
     .menu-btn span { position: relative; }
     .menu-btn span:before { position: absolute; top: -5px; }
     .menu-btn span:after { position: absolute; top: 5px; }
@@ -723,39 +734,34 @@
     }
     function logoMark() {
       const src = logoSrc();
-      return src ? `<img class="logo" src="${src}" alt="" />` : "";
+      return src ? `<img class="logo" src="${src}" alt="" />` : `<span class="logo" aria-hidden="true">RK</span>`;
+    }
+    function catChips() {
+      const cats = (db.categories || []).filter((cat) => cat.on);
+      const chip = (id, name) => `<button type="button" data-choice="${esc(id)}" data-kind="cat" class="${filterCat === id ? "on" : ""}">${esc(name)}</button>`;
+      return `<nav class="cat-chips" aria-label="Categories">${chip("", "All")}${cats.map((cat) => chip(cat.id, cat.name)).join("")}</nav>`;
+    }
+    function paintCartCount() {
+      document.querySelectorAll(".cart-badge").forEach((el) => { el.textContent = String(cart.length); });
+      document.querySelectorAll(".cart-pill").forEach((el) => { el.setAttribute("aria-label", "Cart, " + cart.length + " items"); });
     }
     function applyMark() {
       const icon = $("favicon");
       if (!icon) return;
-      const logo = logoSrc();
-      if (logo) { icon.href = logo; return; }
-      const canvas = document.createElement("canvas");
-      canvas.width = 64;
-      canvas.height = 64;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = db.settings.maroon || "#3d121c";
-      ctx.fillRect(0, 0, 64, 64);
-      ctx.fillStyle = db.settings.gold || "#c6a15a";
-      ctx.font = "700 28px serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const letters = String(db.settings.name || "RK").split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase() || "RK";
-      ctx.fillText(letters.slice(0, 2), 32, 34);
-      icon.href = canvas.toDataURL("image/png");
+      icon.href = logoSrc() || "/favicon.png";
     }
     function shell(inner) {
       return `
         <div class="chrome">
         <header class="top">
-          <button class="menu-btn" type="button" data-drawer="open" aria-label="Open menu"><span></span></button>
-          <a class="grow" href="${STORE}">${logoMark()}<span><div class="brand-name">${esc(db.settings.name)}</div><div class="brand-sub">Coimbatore and Tiruppur</div></span></a>
-          <button class="cart-pill" type="button" data-cart-drawer="open" aria-live="polite">Cart ${cart.length}</button>
+          <div class="nav-top">
+            <button class="menu-btn" type="button" data-drawer="open" aria-label="Open menu"><span></span></button>
+            <a class="grow" href="${STORE}">${logoMark()}<span class="brand-copy"><span class="brand-name">${esc(db.settings.name)}</span><span class="brand-sub">Coimbatore & Tiruppur</span></span></a>
+            <button class="cart-pill" type="button" data-cart-drawer="open" aria-label="Cart, ${cart.length} items">${bagIcon}<span class="cart-badge">${cart.length}</span></button>
+          </div>
+          <input class="search" value="${esc(query)}" placeholder="Search German silver items" aria-label="Search" />
         </header>
-        <div class="find">
-          <input class="search" value="${esc(query)}" placeholder="Search" aria-label="Search" />
-          ${filterBar()}
-        </div>
+        ${catChips()}
         </div>
         <div class="view">${inner}</div>
         <footer class="footer">${shopFooter()}</footer>`;
@@ -782,16 +788,6 @@
     function catalog(items, empty) {
       if (!items.length) return `<p class="muted" style="margin-top:12px">${empty}</p>`;
       return `<div class="catalog">${items.map(card).join("")}</div>`;
-    }
-    function filterBar() {
-      const cats = (db.categories || []).filter((cat) => cat.on);
-      const sorts = [["featured", "Featured"], ["price-asc", "Low–high"], ["price-desc", "High–low"], ["name", "Name"], ["sold", "Most sold"]];
-      const categories = [["", "Category"]].concat(cats.map((cat) => [cat.id, cat.name]));
-      const menu = (kind, options, current) => {
-        const shown = (options.find((row) => row[0] === current) || options[0])[1];
-        return `<div class="pick"><button class="pick-btn" type="button" data-pick="${kind}">${esc(shown)}</button><div class="pick-menu" hidden>${options.map(([value, name]) => `<button type="button" data-choice="${esc(value)}" data-kind="${kind}" class="${value === current ? "on" : ""}">${esc(name)}</button>`).join("")}</div></div>`;
-      };
-      return menu("sort", sorts, sortBy) + menu("cat", categories, filterCat);
     }
     function browseList(items) {
       let list = items.filter((product) => !filterCat || product.cat === filterCat);
@@ -1714,10 +1710,10 @@
           <h2>Shop</h2>
           <label>Store name<input name="name" value="${esc(s.name)}" /></label>
           <label>Company logo
-            <img class="admin-shot" id="logoPreview" src="${logoSrc()}" alt=""${logoSrc() ? "" : " hidden"} />
+            <img class="admin-shot" id="logoPreview" src="${logoSrc() || "/favicon.png"}" alt="" />
             <input id="logoFile" name="logo" type="file" accept="image/*" />
           </label>
-          <p class="muted">This picture is the shop logo and the browser icon. Leave the file empty to keep the current logo.</p>
+          <p class="muted">The RK mark is used until a logo is uploaded. Leave the file empty to keep the current logo.</p>
           ${logoSrc() && canDo("delete") ? `<button class="btn ivory" type="button" data-act="clear-logo">Remove logo</button>` : ""}
           <p class="kicker" style="margin-top:12px">Colours</p>
           <p class="muted">Pick a colour. The shop updates as you change it.</p>
@@ -1846,14 +1842,14 @@
         if (index >= 0) cart.splice(index, 1);
       }
       saveCart();
-      document.querySelectorAll(".cart-pill").forEach((el) => { el.textContent = "Cart " + cart.length; });
+      paintCartCount();
       if (!$("cartDrawer").hidden) fillCartDrawer();
       syncCheckout();
     }
     function clearLine(id) {
       for (let i = cart.length - 1; i >= 0; i -= 1) if (cart[i].id === id) cart.splice(i, 1);
       saveCart();
-      document.querySelectorAll(".cart-pill").forEach((el) => { el.textContent = "Cart " + cart.length; });
+      paintCartCount();
       if (!$("cartDrawer").hidden) fillCartDrawer();
       syncCheckout();
     }
@@ -1897,7 +1893,7 @@
       const count = Math.max(1, Math.min(9, qty || 1));
       for (let i = 0; i < count; i += 1) cart.push({ id: item.id, name: item.name, price: item.price });
       saveCart();
-      document.querySelectorAll(".cart-pill").forEach((el) => { el.textContent = "Cart " + cart.length; });
+      paintCartCount();
       openCart();
     }
     function renderStore(hash) {
