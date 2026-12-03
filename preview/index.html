@@ -184,6 +184,10 @@
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .gmark { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: white; border: 1px solid var(--line); font-weight: 700; color: #1a73e8; }
     .catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .sortbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; }
+    .sortbar .count { color: var(--muted); font-weight: 600; font-size: 14px; }
+    .sort-btn { border: 0; background: transparent; font-weight: 700; min-height: 36px; padding: 0; }
+    .sort-pick .pick-menu { left: auto; right: 0; min-width: 148px; }
     .catalog .card { margin-top: 0; }
     .catalog .card .photo { height: 132px; }
     .catalog .card h2 { font-size: 15px; line-height: 1.2; }
@@ -785,9 +789,16 @@
       return `<div class="marquee"><div class="marquee-track">${html}${html}</div></div>`;
     }
     function listed() { return db.products.filter((product) => product.status === "active"); }
+    function sortBar(count) {
+      const sorts = [["featured", "Featured"], ["price-asc", "Low–high"], ["price-desc", "High–low"], ["name", "Name"], ["sold", "Most sold"]];
+      const shown = (sorts.find((row) => row[0] === sortBy) || sorts[0])[1];
+      const word = count === 1 ? "product" : "products";
+      return `<div class="sortbar"><span class="count">${count} ${word}</span><div class="pick sort-pick"><button class="sort-btn" type="button" data-pick="sort">Sort: ${esc(shown)} ▾</button><div class="pick-menu" hidden>${sorts.map(([value, name]) => `<button type="button" data-choice="${esc(value)}" data-kind="sort" class="${value === sortBy ? "on" : ""}">${esc(name)}</button>`).join("")}</div></div></div>`;
+    }
     function catalog(items, empty) {
-      if (!items.length) return `<p class="muted" style="margin-top:12px">${empty}</p>`;
-      return `<div class="catalog">${items.map(card).join("")}</div>`;
+      const bar = sortBar(items.length);
+      if (!items.length) return `${bar}<p class="muted" style="margin-top:12px">${empty}</p>`;
+      return `${bar}<div class="catalog">${items.map(card).join("")}</div>`;
     }
     function browseList(items) {
       let list = items.filter((product) => !filterCat || product.cat === filterCat);
