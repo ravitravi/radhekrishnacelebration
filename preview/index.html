@@ -964,9 +964,24 @@
         ${rail("On sale", active.filter((product) => product.sale))}
         <section class="band"><h2>Google reviews</h2>${reviews ? ticker(reviews) : ""}<div>${reviewLink}</div></section>`);
     }
+    function categoryIntro(id) {
+      const copy = {
+        "german-silver": ["German Silver", "Kuthuvilakku and deepam for the pooja shelf."],
+        "antique-gs": ["Antique GS", "Antique finish pieces for weddings and the home."],
+        "seer-varisai": ["Seer varisai", "Wedding sets and return gifts."],
+        "decorative-trays": ["Decorative trays", "Serving trays and leaf trays for the welcome table."],
+        "artificial-flowers": ["Artificial flowers", "Flowers for a backdrop or a car bonnet."],
+        "decoration-accessories": ["Decoration accessories", "Small pieces that finish the celebration table."]
+      };
+      const row = copy[id];
+      if (!row) return { title: "Shop", text: "German silver, antique pieces, seer varisai, trays, flowers, and decoration accessories." };
+      return { title: row[0], text: row[1] };
+    }
     function shop() {
       const items = browseList(listed());
-      return shell(`<h1>Shop</h1><p class="muted">German silver, antique pieces, seer varisai, trays, flowers, and decoration accessories.</p>${catalog(items, "No pieces match that filter.")}`);
+      const intro = categoryIntro(filterCat);
+      const picture = filterCat ? photoEl(filterCat, intro.title) : "";
+      return shell(`${picture}<h1>${esc(intro.title)}</h1><p class="muted">${esc(intro.text)}</p>${catalog(items, "No pieces match that filter.")}`);
     }
     function searchMatches(product) {
       const q = query.trim().toLowerCase();
@@ -1195,7 +1210,8 @@
       const collection = db.collections.find((entry) => entry.id === id);
       if (!collection) return shell(`<h1>Collection</h1><p class="muted">This collection is not in the shop.</p>`);
       const items = browseList(db.products.filter((product) => product.collection === id && product.status === "active"));
-      return shell(`${photoEl(collection.id, collection.name)}<h1>${esc(collection.name)}</h1>${catalog(items, "No pieces in this collection yet.")}`);
+      const intro = categoryIntro(collection.id);
+      return shell(`${photoEl(collection.id, collection.name)}<h1>${esc(collection.name)}</h1><p class="muted">${esc(intro.text)}</p>${catalog(items, "No pieces in this collection yet.")}`);
     }
     function extraPage() {
       return shell(`<h1>Products</h1>${catalog(browseList(listed()), "No products in the shop yet.")}`);
@@ -2535,7 +2551,10 @@
       const choice = event.target.closest("[data-choice]");
       if (choice) {
         if (choice.dataset.kind === "sort") sortBy = choice.dataset.choice;
-        else filterCat = choice.dataset.choice;
+        else {
+          filterCat = choice.dataset.choice;
+          if (currentHash() !== "/shop") { go(shopLink("/shop")); return; }
+        }
         const page = currentHash();
         const onList = page === "/shop" || page === "/products" || page === "/search" || page.startsWith("/collection/");
         if (!onList) go(shopLink("/shop"));
