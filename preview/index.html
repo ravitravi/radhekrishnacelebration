@@ -10,13 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,620&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ivory: #f7f1e8; --paper: #fffdf9; --cream: #fff6ea; --maroon: #6b1d2a;
-      --gold: #b8924a; --gold-deep: #7a5620; --ink: #1c1917; --muted: #625850;
-      --line: #e2d8ca; --whatsapp: #0f7a68; --good: #146e46;
+      --ivory: #f3eee6; --paper: #ffffff; --cream: #f7f1e8; --maroon: #3d121c;
+      --gold: #c6a15a; --gold-deep: #7a5620; --ink: #1c1917; --muted: #7a7168;
+      --line: #e6dfd4; --whatsapp: #0f7a68; --good: #146e46;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
-    body { font-family: "Source Sans 3", sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); background: #3a2428; }
+    body { font-family: "Source Sans 3", sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); background: #e4ddd2; }
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font: inherit; color: inherit; }
     button { cursor: pointer; }
@@ -47,7 +47,7 @@
     .btn { border: 0; border-radius: 8px; padding: 10px 14px; min-height: 44px; background: var(--maroon); color: white; font-weight: 600; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .btn.gold { background: var(--gold); color: var(--ink); }
-    .btn.line { background: white; color: var(--ink); border: 1px solid #cfc6ba; }
+    .btn.line { background: white; color: var(--ink); border: 1px solid var(--line); }
     .btn.green { background: var(--whatsapp); }
     .btn.ivory { background: var(--ivory); color: var(--ink); }
     .btn.full { width: 100%; }
@@ -62,12 +62,12 @@
     .grow { flex: 1; }
     .cart-pill { background: var(--gold); border: 0; border-radius: 999px; padding: 7px 12px; min-height: 44px; font-weight: 600; font-size: 13px; }
     .search, input, textarea, select {
-      border: 1px solid var(--line); background: #fcf9f4; border-radius: 8px; padding: 12px; width: 100%;
+      border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 12px; width: 100%;
     }
     .find { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; margin: 0; padding: 10px 16px 12px; background: var(--maroon); }
-    .find .search { margin: 0; width: 100%; min-width: 0; height: 44px; border: 0; border-radius: 999px; padding: 0 14px; background: #fffdf9; }
+    .find .search { margin: 0; width: 100%; min-width: 0; height: 44px; border: 0; border-radius: 999px; padding: 0 14px; background: var(--paper); }
     .pick { position: relative; min-width: 0; }
-    .pick-btn { width: 100%; height: 44px; border: 0; border-radius: 999px; background: #fffdf9; color: var(--ink); font-weight: 600; font-size: 13px; padding: 0 12px; text-align: left; }
+    .pick-btn { width: 100%; height: 44px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 13px; padding: 0 12px; text-align: left; }
     .pick-menu { position: absolute; z-index: 6; top: calc(100% + 6px); left: 0; right: 0; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 12px 28px rgba(28,25,23,.16); }
     .pick-menu button { display: block; width: 100%; min-height: 44px; border: 0; border-radius: 8px; background: transparent; text-align: left; padding: 8px 10px; font-weight: 600; }
     .pick-menu button.on { background: var(--ivory); color: var(--maroon); }
@@ -76,18 +76,17 @@
     .links { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 16px 12px; background: var(--paper); font-size: 13px; font-weight: 600; }
     .links a { color: var(--maroon); }
     .hero-card, .panel, .trust { border-radius: 16px; padding: 16px; }
-    .hero-card, .trust { background: var(--cream); }
+    .hero-card, .trust { background: var(--paper); border: 1px solid var(--line); }
     .panel { background: var(--paper); border: 1px solid var(--line); margin-top: 12px; }
     a.panel { display: block; }
     .kicker { color: var(--gold-deep); font-weight: 600; font-size: 13px; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
     .photo { width: 100%; height: 170px; object-fit: cover; display: block; border-radius: 16px; margin-top: 12px; background: #f3e6d4; }
-    .banner { margin: -16px -16px 18px; background: linear-gradient(165deg, rgba(184,146,74,.32), transparent 46%), var(--maroon); color: #fff6ea; border-radius: 0; padding: 6px 20px 28px; }
-    .banner h1, .banner p { color: #fff6ea; }
-    .banner h1 { font-size: 42px; line-height: 0.98; max-width: 11ch; }
-    .banner p { margin-top: 12px; max-width: 30ch; color: #f6ead8; }
-    .banner .rule { width: 52px; height: 2px; background: var(--gold); margin-bottom: 16px; }
-    .banner .btn { display: inline-flex; align-items: center; margin-top: 16px; background: var(--gold); color: var(--ink); }
+    .banner { margin: -16px -16px 18px; background: transparent; color: var(--ink); border-radius: 0; padding: 18px 20px 8px; }
+    .banner h1 { font-size: 42px; line-height: 0.98; max-width: 12ch; color: var(--ink); }
+    .banner p { margin-top: 12px; max-width: 32ch; color: var(--muted); }
+    .banner .rule { width: 48px; height: 2px; background: var(--gold); margin-bottom: 14px; }
+    .banner .btn { display: inline-flex; align-items: center; margin-top: 16px; }
     .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .cat-tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 0; padding: 0 0 10px; background: white; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
     .cat-tile img { width: 100%; height: 128px; object-fit: cover; display: block; margin: 0; border-radius: 0; }
@@ -95,7 +94,7 @@
     .cat-tile span { color: var(--muted); font-size: 13px; padding: 0 10px; }
     .rail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .rail-head a { color: var(--maroon); font-weight: 700; }
-    .promo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; background: var(--cream); border-radius: 16px; padding: 14px 16px; }
+    .promo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
     .tiles { display: grid; gap: 10px; margin-top: 14px; }
     .tile { display: block; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 0 0 12px; overflow: hidden; }
     .tile .photo { height: 160px; margin: 0; border-radius: 0; }
@@ -150,6 +149,7 @@
     }
     .wa-float svg { width: 30px; height: 30px; display: block; }
     .phone.on-account .wa-float { bottom: 78px; }
+    .phone:has(.buy-row) .wa-float { bottom: calc(132px + env(safe-area-inset-bottom)); }
     .menu-btn { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--gold); display: grid; place-items: center; }
     .menu-btn span, .menu-btn span:before, .menu-btn span:after { display: block; width: 16px; height: 2px; background: var(--ink); content: ""; }
     .menu-btn span { position: relative; }
@@ -163,7 +163,7 @@
     .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: white; }
     .stepper button { width: 44px; height: 44px; border: 0; background: white; }
     .stepper span { min-width: 22px; text-align: center; font-weight: 700; }
-    .bag { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: var(--gold); color: var(--ink); display: grid; place-items: center; line-height: 0; }
+    .bag { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: var(--maroon); color: white; display: grid; place-items: center; line-height: 0; }
     .bag svg { width: 22px; height: 22px; display: block; }
     .marquee { overflow: hidden; margin-top: 10px; }
     .marquee-track { display: flex; gap: 10px; width: max-content; animation: ticker 32s linear infinite; }
@@ -300,7 +300,7 @@
     .content-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin: 0; }
     .trow.head { border-top: 0; color: var(--muted); font-size: 13px; font-weight: 700; }
     .swatches { display: flex; gap: 8px; margin-top: 8px; }
-    .swatch { border-radius: 999px; padding: 8px 12px; background: #fcf9f4; border: 1px solid var(--line); }
+    .swatch { border-radius: 999px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); }
     .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -2px; }
     .dash { display: grid; gap: 14px; }
     .dash-stats, .dash-grid { display: grid; gap: 12px; }
@@ -437,9 +437,9 @@
           gst: 5,
           cod: true,
           install: true,
-          maroon: "#6b1d2a",
-          gold: "#b8924a",
-          ivory: "#f7f1e8"
+          maroon: "#3d121c",
+          gold: "#c6a15a",
+          ivory: "#f3eee6"
         },
         nav: { shop: true, about: true, contact: true, shipping: true, terms: true, privacy: true, refund: true, admin: true },
         pages: {
@@ -527,9 +527,9 @@
     function applyTheme() {
       const s = db.settings;
       const root = document.documentElement.style;
-      root.setProperty("--maroon", s.maroon || "#6b1d2a");
-      root.setProperty("--gold", s.gold || "#b8924a");
-      root.setProperty("--ivory", s.ivory || "#f7f1e8");
+      root.setProperty("--maroon", s.maroon || "#3d121c");
+      root.setProperty("--gold", s.gold || "#c6a15a");
+      root.setProperty("--ivory", s.ivory || "#f3eee6");
       applyMark();
     }
     applyTheme();
@@ -578,9 +578,9 @@
         }
         if (raw.settings.gst == null) raw.settings.gst = 5;
         if (raw.settings.cod == null) raw.settings.cod = true;
-        if (!raw.settings.maroon) raw.settings.maroon = "#6b1d2a";
-        if (!raw.settings.gold) raw.settings.gold = "#b8924a";
-        if (!raw.settings.ivory) raw.settings.ivory = "#f7f1e8";
+        if (!raw.settings.maroon || String(raw.settings.maroon).toLowerCase() === "#6b1d2a") raw.settings.maroon = "#3d121c";
+        if (!raw.settings.gold || String(raw.settings.gold).toLowerCase() === "#b8924a") raw.settings.gold = "#c6a15a";
+        if (!raw.settings.ivory || String(raw.settings.ivory).toLowerCase() === "#f7f1e8") raw.settings.ivory = "#f3eee6";
         if (!raw.razorpay || !raw.razorpay.connected) raw.razorpay = { keyId: "rzp_test_dummy", secret: "dummy", connected: true, dummy: true };
         if (!Array.isArray(raw.users) || !raw.users.length) raw.users = [{ id: "owner", name: "Shop admin", level: "Admin" }];
         if (!Array.isArray(raw.content)) raw.content = [];
@@ -734,9 +734,9 @@
       canvas.width = 64;
       canvas.height = 64;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = db.settings.maroon || "#6b1d2a";
+      ctx.fillStyle = db.settings.maroon || "#3d121c";
       ctx.fillRect(0, 0, 64, 64);
-      ctx.fillStyle = db.settings.gold || "#b8924a";
+      ctx.fillStyle = db.settings.gold || "#c6a15a";
       ctx.font = "700 28px serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -1031,7 +1031,7 @@
             <label>Email address *<input name="email" type="email" required placeholder="Enter your email..." /></label>
             <p class="acct-note">A password will be sent to your email address. On this preview, type one below and it stays on this phone. Your personal data is used to support your experience on this site, to manage access to your account, and for other purposes described in our <a href="${shopLink("/privacy")}" style="color:var(--maroon);font-weight:700">privacy policy</a>.</p>
             <label>Password *<input name="pass" type="password" required placeholder="Choose a password for this phone" /></label>
-            <button class="btn gold full" style="margin-top:16px" type="submit">Register</button>
+            <button class="btn full" style="margin-top:16px" type="submit">Register</button>
           </form>`);
       }
       const user = shopUser();
@@ -1721,9 +1721,9 @@
           ${logoSrc() && canDo("delete") ? `<button class="btn ivory" type="button" data-act="clear-logo">Remove logo</button>` : ""}
           <p class="kicker" style="margin-top:12px">Colours</p>
           <p class="muted">Pick a colour. The shop updates as you change it.</p>
-          <label>Maroon<input name="maroon" type="color" value="${esc(s.maroon || "#6b1d2a")}" /></label>
-          <label>Gold<input name="gold" type="color" value="${esc(s.gold || "#b8924a")}" /></label>
-          <label>Ivory<input name="ivory" type="color" value="${esc(s.ivory || "#f7f1e8")}" /></label>
+          <label>Maroon<input name="maroon" type="color" value="${esc(s.maroon || "#3d121c")}" /></label>
+          <label>Gold<input name="gold" type="color" value="${esc(s.gold || "#c6a15a")}" /></label>
+          <label>Ivory<input name="ivory" type="color" value="${esc(s.ivory || "#f3eee6")}" /></label>
           <label>Coimbatore phone<input name="cbe" value="${esc(s.cbe)}" /></label>
           <label>Tiruppur phone<input name="tpr" value="${esc(s.tpr)}" /></label>
           <label>WhatsApp for orders<input name="whatsapp" value="${esc(s.whatsapp)}" /></label>
@@ -2353,9 +2353,9 @@
           db.settings.gst = Math.max(0, Number(data.gst) || 0);
           db.settings.cod = data.cod === "on";
           db.settings.install = false;
-          db.settings.maroon = String(data.maroon || db.settings.maroon || "#6b1d2a");
-          db.settings.gold = String(data.gold || db.settings.gold || "#b8924a");
-          db.settings.ivory = String(data.ivory || db.settings.ivory || "#f7f1e8");
+          db.settings.maroon = String(data.maroon || db.settings.maroon || "#3d121c");
+          db.settings.gold = String(data.gold || db.settings.gold || "#c6a15a");
+          db.settings.ivory = String(data.ivory || db.settings.ivory || "#f3eee6");
           applyTheme();
           db.pages.about = String(data.about || "").trim();
           db.pages.contact = String(data.contact || "").trim();
