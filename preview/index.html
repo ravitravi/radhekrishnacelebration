@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236b1d2a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='serif' fill='%23b8924a'%3ERK%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" id="favicon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,620&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -117,7 +118,11 @@
     .related .card .photo { height: 96px; }
     .related .card h2 { font-size: 15px; }
     .related .stepper { display: none; }
-    .related .bag { width: 40px; height: 40px; }
+    .related .bag, .catalog .bag { width: 40px; height: 40px; flex: none; }
+    .related .price-row, .catalog .price-row { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 6px; }
+    .related .price-row .price, .catalog .price-row .price { min-width: 0; line-height: 1.25; }
+    .related .buy, .catalog .buy { justify-content: center; }
+    .related .card .body, .catalog .card .body { padding: 8px 8px 10px; }
     .spot { margin-top: 18px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
     .spot ul { margin: 8px 0 12px; padding-left: 18px; }
     .spot li { margin-top: 4px; }
@@ -139,7 +144,7 @@
     .trusts, .trust-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .trusts .trust { margin: 0; }
     .wa-float {
-      position: absolute; z-index: 4; right: 22px; left: auto; bottom: 268px; width: 48px; height: 48px;
+      position: absolute; z-index: 4; right: 12px; left: auto; bottom: calc(78px + env(safe-area-inset-bottom)); width: 48px; height: 48px;
       border-radius: 14px; background: #25d366; color: white; display: grid; place-items: center;
       box-shadow: 0 10px 24px rgba(15, 90, 60, .35);
     }
@@ -158,8 +163,8 @@
     .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: white; }
     .stepper button { width: 44px; height: 44px; border: 0; background: white; }
     .stepper span { min-width: 22px; text-align: center; font-weight: 700; }
-    .bag { width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
-    .bag svg { width: 22px; height: 22px; }
+    .bag { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: var(--gold); color: var(--ink); display: grid; place-items: center; line-height: 0; }
+    .bag svg { width: 22px; height: 22px; display: block; }
     .marquee { overflow: hidden; margin-top: 10px; }
     .marquee-track { display: flex; gap: 10px; width: max-content; animation: ticker 32s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
@@ -176,7 +181,9 @@
     .catalog .was { font-size: 12px; margin-left: 4px; }
     .catalog .stepper { display: none; }
     .catalog .bag { width: 40px; height: 40px; }
-    .buy-row { position: sticky; bottom: 0; z-index: 4; background: var(--ivory); margin: 16px -16px 0; padding: 10px 16px; border-top: 1px solid var(--line); }
+    .product-main { display: flow-root; }
+    .buy-row { position: sticky; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 3; background: var(--ivory); margin: 16px -16px 0; padding: 10px 16px; border-top: 1px solid var(--line); flex-wrap: nowrap; }
+    .buy-row .btn { flex: 1; }
     .tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: white; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); }
     .tabbar a { display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
     .tabbar a.on { color: var(--maroon); }
@@ -326,11 +333,10 @@
     .step.on i { background: var(--good); }
     .step.now strong { color: var(--maroon); }
     .side-scrim { display: none; position: fixed; inset: 0; background: rgba(28,25,23,.46); z-index: 35; }
-    @media (max-width: 720px) {
-      html, body { overflow-x: hidden; }
-      body { background: var(--ivory); }
-      .stage { padding: 0; }
-      .phone { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
+      @media (max-width: 720px) {
+      html, body { height: 100%; overflow-x: hidden; background: var(--maroon); }
+      .stage { height: 100dvh; min-height: 100dvh; padding: 0; place-items: stretch; }
+      .phone { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
       .desk { width: 100%; max-width: 100%; overflow-x: hidden; }
       .desk-main { display: block; width: 100%; max-width: 100%; }
       .side {
@@ -1100,6 +1106,7 @@
       const choiceRow = (label, values) => values.length ? `<p class="kicker" style="margin-top:12px">${label}</p><div class="choices">${values.map((value, index) => `<button type="button" class="${index === 0 ? "on" : ""}">${esc(value)}</button>`).join("")}</div>` : "";
       const related = picks.length ? `<section class="related"><h2>Recommended</h2><div class="related-grid">${picks.map(card).join("")}</div></section>` : "";
       return shell(`
+        <div class="product-main">
         <p class="muted"><a href="${shopLink("/shop")}">Shop</a> / ${esc(catName(item.cat))}</p>
         <div class="product-shot"><img class="photo" id="mainShot" src="${shots[0] || ""}" alt="${esc(item.name)}" />${thumbs}</div>
         <h1 style="margin-top:14px">${esc(item.name)}</h1>
@@ -1111,6 +1118,7 @@
         <p style="margin-top:6px">${esc(item.copy)}</p>
         ${stockLine ? `<p class="kicker" style="margin-top:12px">${stockLine}</p>` : ""}
         ${action}
+        </div>
         ${related}`);
     }
     function cartPage() {

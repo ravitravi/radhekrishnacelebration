@@ -6,13 +6,19 @@ const root = __dirname;
 const file = path.join(root, "index.html");
 const images = path.join(root, "images");
 const port = 8765;
-const types = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
+const types = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
 
 const server = http.createServer((req, res) => {
   const url = req.url.split("?")[0];
-  if (url === "/favicon.ico") {
-    res.writeHead(204);
-    res.end();
+  if (url === "/favicon.ico" || url === "/favicon.png") {
+    const target = path.join(root, path.basename(url));
+    if (!fs.existsSync(target)) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200, { "Content-Type": types[path.extname(target)] || "application/octet-stream", "Cache-Control": "no-store" });
+    res.end(fs.readFileSync(target));
     return;
   }
   if (url.startsWith("/images/")) {
